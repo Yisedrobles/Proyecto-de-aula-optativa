@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportRent - Administrador</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body data-page="admin">
+    <div id="admin-dashboard" class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="ri-dashboard-line"></i> <span>ADMIN PANEL</span>
+            </div>
+            <ul class="nav-menu" id="admin-nav-menu"></ul>
+            <div class="user-profile">
+                <div class="avatar" id="admin-avatar">A</div>
+                <div>
+                    <div class="font-bold text-sm" id="admin-name">Administrador</div>
+                    <div class="text-muted text-sm">Admin</div>
+                </div>
+                <button onclick="logout()" class="btn btn-sm btn-outline" style="margin-left: auto; border:none; color: var(--danger);">
+                    <i class="ri-logout-box-line"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content" id="admin-main-content"></main>
+    </div>
+
+    <div id="product-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="product-modal-title">
+                    <span class="modal-icon"><i class="ri-box-3-line"></i></span>
+                    Gestionar Producto
+                </h3>
+                <button class="close-modal" onclick="closeModal('product-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <form onsubmit="handleProductSubmit(event)">
+                <input type="hidden" id="prod-id">
+                <div class="input-group">
+                    <label for="prod-name">Nombre del Producto</label>
+                    <input type="text" id="prod-name" class="form-input" required>
+                </div>
+                <div class="flex gap-4">
+                    <div class="input-group w-full">
+                        <label for="prod-cat">Categoría</label>
+                        <select id="prod-cat" class="form-input">
+                            <option value="Fútbol">Fútbol</option>
+                            <option value="Baloncesto">Baloncesto</option>
+                            <option value="Tenis">Tenis</option>
+                            <option value="Gimnasio">Gimnasio</option>
+                            <option value="Ciclismo">Ciclismo</option>
+                        </select>
+                    </div>
+                    <div class="input-group w-full">
+                        <label for="prod-type">Tipo</label>
+                        <select id="prod-type" class="form-input">
+                            <option value="rental">Alquiler</option>
+                            <option value="sale">Venta</option>
+                            <option value="both">Ambos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="input-group w-full">
+                        <label for="prod-rent-price">Precio Alquiler/Día ($)</label>
+                        <input type="number" id="prod-rent-price" class="form-input" placeholder="0">
+                    </div>
+                    <div class="input-group w-full">
+                        <label for="prod-sale-price">Precio Venta ($)</label>
+                        <input type="number" id="prod-sale-price" class="form-input" placeholder="0">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="prod-img">URL de Imagen</label>
+                    <input type="text" id="prod-img" class="form-input" placeholder="https://..." required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="ri-save-line"></i> Guardar Producto
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="ticket-modal" class="modal-overlay hidden">
+        <div class="modal ticket-view-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="ticket-modal-title">
+                    <span class="modal-icon"><i class="ri-ticket-2-line"></i></span>
+                    Ticket
+                </h3>
+                <button class="close-modal" onclick="closeModal('ticket-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <div id="ticket-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="ticket-form-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ticket-form-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="ticket-form-title">
+                    <span class="modal-icon"><i class="ri-ticket-2-line"></i></span>
+                    <span id="ticket-form-title-text">Crear Ticket</span>
+                </h3>
+                <button class="close-modal" onclick="closeModal('ticket-form-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <form onsubmit="handleTicketSubmit(event)">
+                <input type="hidden" id="ticket-edit-id">
+                <div class="flex gap-4">
+                    <div class="input-group w-full">
+                        <label for="ticket-type">Tipo</label>
+                        <select id="ticket-type" class="form-input" onchange="toggleTicketFields()">
+                            <option value="rental">Alquiler</option>
+                            <option value="sale">Venta</option>
+                        </select>
+                    </div>
+                    <div class="input-group w-full">
+                        <label for="ticket-status">Estado</label>
+                        <select id="ticket-status" class="form-input">
+                            <option value="active">Activo</option>
+                            <option value="completed">Completado</option>
+                            <option value="pending">Pendiente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="ticket-client">Nombre del Cliente</label>
+                    <input type="text" id="ticket-client" class="form-input" required placeholder="Ej: Carlos Ruiz">
+                </div>
+                <div class="input-group">
+                    <label for="ticket-email">Email del Cliente</label>
+                    <input type="email" id="ticket-email" class="form-input" placeholder="Ej: cliente@email.com">
+                </div>
+                <div class="input-group">
+                    <label for="ticket-product">Producto</label>
+                    <input type="text" id="ticket-product" class="form-input" required placeholder="Ej: Raqueta Carbon Pro">
+                </div>
+                <div id="ticket-rental-fields">
+                    <div class="flex gap-4">
+                        <div class="input-group w-full">
+                            <label for="ticket-start">Fecha Inicio</label>
+                            <input type="date" id="ticket-start" class="form-input">
+                        </div>
+                        <div class="input-group w-full">
+                            <label for="ticket-end">Fecha Fin</label>
+                            <input type="date" id="ticket-end" class="form-input">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="ticket-price-day">Precio por Día ($)</label>
+                        <input type="number" id="ticket-price-day" class="form-input" min="0" step="0.01" placeholder="0">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="ticket-total">Total ($)</label>
+                    <input type="number" id="ticket-total" class="form-input" min="0" step="0.01" required placeholder="0">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="ri-save-line"></i> <span id="ticket-form-btn-text">Crear Ticket</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

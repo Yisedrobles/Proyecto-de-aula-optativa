@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportRent - Acceso</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body data-page="auth">
+    <section id="login-view">
+        <div class="login-container">
+            <div class="login-brand">
+                <h1 class="brand-title">SPORT<span>RENT</span></h1>
+                <p class="brand-tagline">
+                    La plataforma líder en alquiler y venta de equipamiento deportivo profesional.
+                    Calidad garantizada, precios competitivos y servicio 24/7.
+                </p>
+                <div class="brand-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="ri-shield-check-line"></i></div>
+                        <span>Equipamiento verificado y mantenido</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="ri-truck-line"></i></div>
+                        <span>Entrega y recogida a domicilio</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="ri-customer-service-2-line"></i></div>
+                        <span>Soporte técnico especializado</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="ri-price-tag-3-line"></i></div>
+                        <span>Precios competitivos en alquiler y venta</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="ri-store-2-line"></i></div>
+                        <span>Amplio catálogo de productos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-form-container">
+                <button type="button" class="login-back-btn" onclick="backToLanding()">
+                    <i class="ri-arrow-left-line"></i> Volver al inicio
+                </button>
+
+                <div class="login-header">
+                    <div class="login-logo">SPORT<span>RENT</span></div>
+                    <p class="login-subtitle">Accede a tu cuenta para continuar</p>
+                </div>
+
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" role="tab" aria-selected="true" data-tab="login" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+                    <button type="button" class="auth-tab" role="tab" aria-selected="false" data-tab="register" onclick="switchAuthTab('register')">Registrarse</button>
+                </div>
+
+                <div class="role-selector">
+                    <button type="button" class="role-option active" onclick="selectRole('client', this)">
+                        <i class="ri-user-line"></i>
+                        <span>Cliente</span>
+                    </button>
+                    <button type="button" class="role-option" onclick="selectRole('admin', this)">
+                        <i class="ri-admin-line"></i>
+                        <span>Administrador</span>
+                    </button>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="login-email">Correo Electrónico</label>
+                        <input type="email" id="login-email" class="form-input" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <div class="flex justify-between items-center" style="margin-bottom: 1.5rem;">
+                        <label class="flex items-center gap-2 text-sm text-muted">
+                            <input type="checkbox"> Recordarme
+                        </label>
+                        <button type="button" onclick="showModal('forgot-modal')" class="text-sm text-accent" style="background:none;border:none;cursor:pointer;font-family:inherit;">
+                            ¿Olvidaste tu contraseña?
+                        </button>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="ri-login-box-line"></i> Ingresar al Sistema
+                    </button>
+                </form>
+
+                <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <label for="reg-name">Nombre Completo</label>
+                        <input type="text" id="reg-name" class="form-input" placeholder="Juan Pérez" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">Correo Electrónico</label>
+                        <input type="email" id="reg-email" class="form-input" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">Contraseña</label>
+                        <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required minlength="6">
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-confirm">Confirmar Contraseña</label>
+                        <input type="password" id="reg-confirm" class="form-input" placeholder="••••••••" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="ri-user-add-line"></i> Crear Cuenta
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>SPORT<span>RENT</span></h3>
+                    <p>La plataforma líder en alquiler y venta de equipamiento deportivo profesional. Calidad garantizada y servicio 24/7.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li>Inicio</li>
+                        <li>Alquileres</li>
+                        <li>Ventas</li>
+                        <li>Contacto</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Soporte</h4>
+                    <ul>
+                        <li>Centro de Ayuda</li>
+                        <li>Términos y Condiciones</li>
+                        <li>Política de Privacidad</li>
+                        <li>FAQ</li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <p><i class="ri-mail-line"></i> info@sportrent.com</p>
+                    <p><i class="ri-phone-line"></i> +54 11 1234 5678</p>
+                    <div class="footer-social">
+                        <a aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+                        <a aria-label="Instagram"><i class="ri-instagram-fill"></i></a>
+                        <a aria-label="Twitter"><i class="ri-twitter-x-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SportRent. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+    </section>
+
+    <div id="forgot-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="forgot-modal-title">
+                    <span class="modal-icon"><i class="ri-lock-unlock-line"></i></span>
+                    Recuperar Contraseña
+                </h3>
+                <button class="close-modal" onclick="closeModal('forgot-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <form onsubmit="handleForgot(event)">
+                <div class="input-group">
+                    <label for="forgot-email">Correo Electrónico</label>
+                    <input type="email" id="forgot-email" class="form-input" placeholder="ejemplo@correo.com" required>
+                </div>
+                <p class="text-muted text-sm" style="margin-bottom: 1.5rem;">
+                    Te enviaremos un enlace para restablecer tu contraseña.
+                </p>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="ri-mail-send-line"></i> Enviar Enlace
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
