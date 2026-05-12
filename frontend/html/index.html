@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportRent - Alquiler y Venta de Artículos Deportivos</title>
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        window.location.replace('/');
+    </script>
+ 
+</head>
+<body>
+
+    <!-- ==================== LANDING VIEW ==================== -->
+    <section id="landing-view">
+        <header class="landing-header">
+            <div class="landing-brand">
+                <i class="ri-trophy-line"></i>
+                <span>SPORT</span><span class="accent">RENT</span>
+            </div>
+
+            <nav class="landing-nav" aria-label="Navegacion principal">
+                <a href="#">Inicio</a>
+                <a href="#featured-section">Alquileres</a>
+                <a href="#featured-section">Ventas</a>
+                <a href="#cta-section">Contacto</a>
+            </nav>
+
+            <div class="landing-auth-actions">
+                <button type="button" class="btn btn-outline" onclick="openAuthView('login')">
+                    <i class="ri-login-box-line"></i> Ingresar
+                </button>
+                <button type="button" class="btn btn-primary" onclick="openAuthView('register')">
+                    <i class="ri-user-add-line"></i> Registro
+                </button>
+            </div>
+        </header>
+
+        <main class="landing-main">
+            <section class="landing-hero">
+                <div class="landing-hero-content">
+                    <span class="landing-pill"><i class="ri-star-fill"></i> #1 En Alquiler Deportivo</span>
+                    <h1>Tu deporte, tu ritmo, <span>tu equipo ideal</span></h1>
+                    <p>
+                        Alquila o compra articulos deportivos profesionales en minutos.
+                        Manten control total de pedidos, tickets y soporte en una sola plataforma.
+                    </p>
+
+                    <div class="landing-stats">
+                        <div><strong>500+</strong><span>Productos</span></div>
+                        <div><strong>2K+</strong><span>Clientes</span></div>
+                        <div><strong>24/7</strong><span>Soporte</span></div>
+                    </div>
+
+                    <div class="landing-hero-actions">
+                        <button type="button" class="btn btn-primary" onclick="openAuthView('login')">
+                            <i class="ri-login-circle-line"></i> Iniciar Sesion
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="openAuthView('register')">
+                            <i class="ri-user-smile-line"></i> Crear Cuenta
+                        </button>
+                    </div>
+                </div>
+
+                <div class="landing-hero-media">
+                    <img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=1200&q=80" alt="Equipamiento deportivo profesional">
+                </div>
+            </section>
+
+            <section class="landing-featured" id="featured-section">
+                <div class="landing-section-head">
+                    <span class="landing-pill">Catalogo</span>
+                    <h2>Productos Destacados</h2>
+                    <div class="landing-tabs" role="tablist" aria-label="Filtros de productos">
+                        <button type="button" class="landing-tab active" onclick="filterLandingProducts('all', this)">Todos</button>
+                        <button type="button" class="landing-tab" onclick="filterLandingProducts('rental', this)">Alquiler</button>
+                        <button type="button" class="landing-tab" onclick="filterLandingProducts('sale', this)">Venta</button>
+                    </div>
+                </div>
+
+                <div class="landing-cards" id="landing-cards">
+                    <article class="landing-card" data-type="both">
+                        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80" alt="Balon profesional">
+                        <div class="landing-card-body">
+                            <span class="tag">Futbol</span>
+                            <h3>Balon Profesional Match</h3>
+                            <p>Ideal para entrenamiento avanzado y partidos oficiales.</p>
+                            <strong>COP $60.000 / día • COP $480.000 compra</strong>
+                        </div>
+                    </article>
+                    <article class="landing-card" data-type="rental">
+                        <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=900&q=80" alt="Raqueta premium">
+                        <div class="landing-card-body">
+                            <span class="tag">Tenis</span>
+                            <h3>Raqueta Carbon Pro</h3>
+                            <p>Control y potencia para jugadores exigentes.</p>
+                            <strong>COP $100.000 / día</strong>
+                        </div>
+                    </article>
+                    <article class="landing-card" data-type="sale">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80" alt="Set de gimnasio">
+                        <div class="landing-card-body">
+                            <span class="tag">Gimnasio</span>
+                            <h3>Set de Entrenamiento Pro</h3>
+                            <p>Mancuernas y accesorios para fuerza en casa.</p>
+                            <strong>COP $320.000 compra</strong>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="landing-cta" id="cta-section">
+                <h2>¿Listo para <span>comenzar</span>?</h2>
+                <p>Unete a miles de deportistas que ya confian en SportRent para su equipamiento.</p>
+                <div class="landing-hero-actions">
+                    <button type="button" class="btn btn-primary" onclick="openAuthView('register')">
+                        <i class="ri-rocket-line"></i> Empezar Ahora
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="openAuthView('login')">
+                        <i class="ri-message-3-line"></i> Contactar
+                    </button>
+                </div>
+            </section>
+
+            <footer class="landing-footer">
+                <div class="landing-footer-grid">
+                    <div class="landing-footer-brand">
+                        <h3><i class="ri-trophy-line"></i> SPORT <span>RENT</span></h3>
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>SportRent</title>
+                    <script>
+                        window.location.replace('/');
+                    </script>
+                </head>
+                <body>
+                    <p>Redirigiendo a SportRent...</p>
+                </body>
+                </html>
+                        <div class="feature-icon"><i class="ri-store-2-line"></i></div>
+                        <span>Amplio catálogo de productos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-form-container">
+                <button type="button" class="login-back-btn" onclick="backToLanding()">
+                    <i class="ri-arrow-left-line"></i> Volver al inicio
+                </button>
+
+                <div class="login-header">
+                    <div class="login-logo">SPORT<span>RENT</span></div>
+                    <p class="login-subtitle">Accede a tu cuenta para continuar</p>
+                </div>
+
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" role="tab" aria-selected="true" data-tab="login" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+                    <button type="button" class="auth-tab" role="tab" aria-selected="false" data-tab="register" onclick="switchAuthTab('register')">Registrarse</button>
+                </div>
+
+                <div class="role-selector">
+                    <button type="button" class="role-option active" onclick="selectRole('client', this)">
+                        <i class="ri-user-line"></i>
+                        <span>Cliente</span>
+                    </button>
+                    <button type="button" class="role-option" onclick="selectRole('admin', this)">
+                        <i class="ri-admin-line"></i>
+                        <span>Administrador</span>
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="login-email">Correo Electrónico</label>
+                        <input type="email" id="login-email" class="form-input" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <div class="flex justify-between items-center" style="margin-bottom: 1.5rem;">
+                        <label class="flex items-center gap-2 text-sm text-muted">
+                            <input type="checkbox"> Recordarme
+                        </label>
+                        <button type="button" onclick="showModal('forgot-modal')" class="text-sm text-accent" style="background:none;border:none;cursor:pointer;font-family:inherit;">
+                            ¿Olvidaste tu contraseña?
+                        </button>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="ri-login-box-line"></i> Ingresar al Sistema
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <label for="reg-name">Nombre Completo</label>
+                        <input type="text" id="reg-name" class="form-input" placeholder="Juan Pérez" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+" title="Solo se permiten letras y espacios" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">Correo Electrónico</label>
+                        <input type="email" id="reg-email" class="form-input" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-password">Contraseña</label>
+                        <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required minlength="6">
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-confirm">Confirmar Contraseña</label>
+                        <input type="password" id="reg-confirm" class="form-input" placeholder="••••••••" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="ri-user-add-line"></i> Crear Cuenta
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>SPORT<span>RENT</span></h3>
+                    <p>La plataforma líder en alquiler y venta de equipamiento deportivo profesional. Calidad garantizada y servicio 24/7.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li>Inicio</li>
+                        <li>Alquileres</li>
+                        <li>Ventas</li>
+                        <li>Contacto</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Soporte</h4>
+                    <ul>
+                        <li>Centro de Ayuda</li>
+                        <li>Términos y Condiciones</li>
+                        <li>Política de Privacidad</li>
+                        <li>FAQ</li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <p><i class="ri-mail-line"></i> info@sportrent.com</p>
+                    <p><i class="ri-phone-line"></i> +54 11 1234 5678</p>
+                    <div class="footer-social">
+                        <a aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+                        <a aria-label="Instagram"><i class="ri-instagram-fill"></i></a>
+                        <a aria-label="Twitter"><i class="ri-twitter-x-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SportRent. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ==================== CLIENT DASHBOARD ==================== -->
+    <div id="client-dashboard" class="dashboard-layout hidden">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="ri-trophy-line"></i> <span>SPORTRENT</span>
+            </div>
+            <ul class="nav-menu" id="client-nav-menu">
+                <!-- Dynamic Menu -->
+            </ul>
+            <div class="user-profile">
+                <div class="avatar" id="client-avatar">C</div>
+                <div>
+                    <div class="font-bold text-sm" id="client-name">Cliente</div>
+                    <div class="text-muted text-sm">Usuario</div>
+                </div>
+                <button onclick="logout()" class="btn btn-sm btn-outline" style="margin-left: auto; border:none;">
+                    <i class="ri-logout-box-line"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content" id="client-main-content">
+            <!-- Dynamic Content -->
+        </main>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <div id="admin-dashboard" class="dashboard-layout hidden">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="ri-dashboard-line"></i> <span>ADMIN PANEL</span>
+            </div>
+            <ul class="nav-menu" id="admin-nav-menu">
+                <!-- Dynamic Menu -->
+            </ul>
+            <div class="user-profile">
+                <div class="avatar" id="admin-avatar">A</div>
+                <div>
+                    <div class="font-bold text-sm" id="admin-name">Administrador</div>
+                    <div class="text-muted text-sm">Admin</div>
+                </div>
+                <button onclick="logout()" class="btn btn-sm btn-outline" style="margin-left: auto; border:none; color: var(--danger);">
+                    <i class="ri-logout-box-line"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content" id="admin-main-content">
+            <!-- Dynamic Content -->
+        </main>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Forgot Password Modal -->
+    <div id="forgot-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="forgot-modal-title">
+                    <span class="modal-icon"><i class="ri-lock-unlock-line"></i></span>
+                    Recuperar Contraseña
+                </h3>
+                <button class="close-modal" onclick="closeModal('forgot-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <form onsubmit="handleForgot(event)">
+                <div class="input-group">
+                    <label for="forgot-email">Correo Electrónico</label>
+                    <input type="email" id="forgot-email" class="form-input" placeholder="ejemplo@correo.com" required>
+                </div>
+                <p class="text-muted text-sm" style="margin-bottom: 1.5rem;">
+                    Te enviaremos un enlace para restablecer tu contraseña.
+                </p>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="ri-mail-send-line"></i> Enviar Enlace
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rental Modal -->
+    <div id="rental-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rental-modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rental-modal-title">
+                    <span class="modal-icon"><i class="ri-time-line"></i></span>
+                    Confirmar Alquiler
+                </h3>
+                <button class="close-modal" onclick="closeModal('rental-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <form onsubmit="handleRentSubmit(event)">
+                <input type="hidden" id="rent-product-id">
+                <div class="input-group">
+                    <label for="rent-product-name">Producto</label>
+                    <input type="text" id="rent-product-name" class="form-input" readonly style="opacity: 0.7;">
+                </div>
+                <div class="input-group">
+                    <label for="rent-client-name">Nombre Completo</label>
+                    <input type="text" id="rent-client-name" class="form-input" placeholder="Juan Pérez" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+" title="Solo se permiten letras y espacios" required>
+                </div>
+                <div class="input-group">
+                    <label for="rent-doc-id">Documento de Identidad</label>
+                    <input type="text" id="rent-doc-id" class="form-input" placeholder="DNI / Pasaporte" pattern="[0-9]+" inputmode="numeric" title="Solo se permiten dígitos" required>
+                </div>
+                <div class="flex gap-4">
+                    <div class="input-group w-full">
+                        <label for="rent-start">Fecha de Alquiler</label>
+                        <input type="date" id="rent-start" class="form-input" required>
+                    </div>
+                    <div class="input-group w-full">
+                        <label for="rent-end">Fecha de Devolución</label>
+                        <input type="date" id="rent-end" class="form-input" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="ri-check-line"></i> Confirmar Alquiler
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchase-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="purchase-modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="purchase-modal-title">
+                    <span class="modal-icon"><i class="ri-shopping-bag-line"></i></span>
+                    Confirmar Compra
+                </h3>
+                <button class="close-modal" onclick="closeModal('purchase-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <form onsubmit="handlePurchaseSubmit(event)">
+                <input type="hidden" id="purchase-product-id">
+                <div class="input-group">
+                    <label for="purchase-product-name">Producto</label>
+                    <input type="text" id="purchase-product-name" class="form-input" readonly style="opacity: 0.7;">
+                </div>
+                <div class="input-group">
+                    <label for="purchase-name">Nombre Completo</label>
+                    <input type="text" id="purchase-name" class="form-input" placeholder="Juan Pérez" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+" title="Solo se permiten letras y espacios" required>
+                </div>
+                <div class="input-group">
+                    <label for="purchase-email">Correo Electrónico</label>
+                    <input type="email" id="purchase-email" class="form-input" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="purchase-phone">Teléfono</label>
+                    <input type="tel" id="purchase-phone" class="form-input" placeholder="+54 9 11 1234 5678" pattern="[0-9\+\s\-()]+" inputmode="tel" title="Solo se permiten dígitos y caracteres de formato" required>
+                </div>
+                <div class="input-group">
+                    <label for="purchase-address">Dirección de Envío</label>
+                    <input type="text" id="purchase-address" class="form-input" placeholder="Calle, Número, Ciudad" required>
+                </div>
+                <button type="submit" class="btn btn-success btn-block">
+                    <i class="ri-shopping-bag-line"></i> Confirmar Compra
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal (Admin) -->
+    <div id="product-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="product-modal-title">
+                    <span class="modal-icon"><i class="ri-box-3-line"></i></span>
+                    Gestionar Producto
+                </h3>
+                <button class="close-modal" onclick="closeModal('product-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <form onsubmit="handleProductSubmit(event)">
+                <input type="hidden" id="prod-id">
+                <div class="input-group">
+                    <label for="prod-name">Nombre del Producto</label>
+                    <input type="text" id="prod-name" class="form-input" required>
+                </div>
+                <div class="flex gap-4">
+                    <div class="input-group w-full">
+                        <label for="prod-cat">Categoría</label>
+                        <select id="prod-cat" class="form-input">
+                            <option value="Fútbol">Fútbol</option>
+                            <option value="Baloncesto">Baloncesto</option>
+                            <option value="Tenis">Tenis</option>
+                            <option value="Gimnasio">Gimnasio</option>
+                            <option value="Ciclismo">Ciclismo</option>
+                        </select>
+                    </div>
+                    <div class="input-group w-full">
+                        <label for="prod-type">Tipo</label>
+                        <select id="prod-type" class="form-input">
+                            <option value="rental">Alquiler</option>
+                            <option value="sale">Venta</option>
+                            <option value="both">Ambos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="input-group w-full">
+                        <label for="prod-rent-price">Precio Alquiler/Día (COP)</label>
+                        <input type="number" id="prod-rent-price" class="form-input" placeholder="0">
+                    </div>
+                    <div class="input-group w-full">
+                        <label for="prod-sale-price">Precio Venta (COP)</label>
+                        <input type="number" id="prod-sale-price" class="form-input" placeholder="0">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="prod-img">URL de Imagen</label>
+                    <input type="text" id="prod-img" class="form-input" placeholder="https://..." required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="ri-save-line"></i> Guardar Producto
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ticket View Modal -->
+    <div id="ticket-modal" class="modal-overlay hidden">
+        <div class="modal ticket-view-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="ticket-modal-title">
+                    <span class="modal-icon"><i class="ri-ticket-2-line"></i></span>
+                    Ticket
+                </h3>
+                <button class="close-modal" onclick="closeModal('ticket-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <div id="ticket-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Ticket Form Modal (Create/Edit) -->
+    <div id="ticket-form-modal" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ticket-form-title">
+            <div class="modal-header">
+                <h3 class="modal-title" id="ticket-form-title">
+                    <span class="modal-icon"><i class="ri-ticket-2-line"></i></span>
+                    <span id="ticket-form-title-text">Crear Ticket</span>
+                </h3>
+                <button class="close-modal" onclick="closeModal('ticket-form-modal')" aria-label="Cerrar"><i class="ri-close-line"></i></button>
+            </div>
+            <form onsubmit="handleTicketSubmit(event)">
+                <input type="hidden" id="ticket-edit-id">
+                <div class="flex gap-4">
+                    <div class="input-group w-full">
+                        <label for="ticket-type">Tipo</label>
+                        <select id="ticket-type" class="form-input" onchange="toggleTicketFields()">
+                            <option value="rental">Alquiler</option>
+                            <option value="sale">Venta</option>
+                        </select>
+                    </div>
+                    <div class="input-group w-full">
+                        <label for="ticket-status">Estado</label>
+                        <select id="ticket-status" class="form-input">
+                            <option value="active">Activo</option>
+                            <option value="completed">Completado</option>
+                            <option value="pending">Pendiente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="ticket-client">Nombre del Cliente</label>
+                    <input type="text" id="ticket-client" class="form-input" required placeholder="Ej: Carlos Ruiz">
+                </div>
+                <div class="input-group">
+                    <label for="ticket-email">Email del Cliente</label>
+                    <input type="email" id="ticket-email" class="form-input" placeholder="Ej: cliente@email.com">
+                </div>
+                <div class="input-group">
+                    <label for="ticket-product">Producto</label>
+                    <input type="text" id="ticket-product" class="form-input" required placeholder="Ej: Raqueta Carbon Pro">
+                </div>
+                <div id="ticket-rental-fields">
+                    <div class="flex gap-4">
+                        <div class="input-group w-full">
+                            <label for="ticket-start">Fecha Inicio</label>
+                            <input type="date" id="ticket-start" class="form-input">
+                        </div>
+                        <div class="input-group w-full">
+                            <label for="ticket-end">Fecha Fin</label>
+                            <input type="date" id="ticket-end" class="form-input">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="ticket-price-day">Precio por Día (COP)</label>
+                        <input type="number" id="ticket-price-day" class="form-input" min="0" step="0.01" placeholder="0">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="ticket-total">Total (COP)</label>
+                    <input type="number" id="ticket-total" class="form-input" min="0" step="0.01" required placeholder="0">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="ri-save-line"></i> <span id="ticket-form-btn-text">Crear Ticket</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
+

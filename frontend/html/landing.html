@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportRent - Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body data-page="landing">
+    <section id="landing-view">
+        <header class="landing-header">
+            <div class="landing-brand">
+                <i class="ri-trophy-line"></i>
+                <span>SPORT</span><span class="accent">RENT</span>
+            </div>
+
+            <nav class="landing-nav" aria-label="Navegacion principal">
+                <a href="#">Inicio</a>
+                <a href="#featured-section">Alquileres</a>
+                <a href="#featured-section">Ventas</a>
+                <a href="#cta-section">Contacto</a>
+            </nav>
+
+            <div class="landing-auth-actions">
+                <button type="button" class="btn btn-outline transition duration-300 hover:scale-105" onclick="openAuthView('login')">
+                    <i class="ri-login-box-line"></i> Ingresar
+                </button>
+                <button type="button" class="btn btn-primary transition duration-300 hover:scale-105" onclick="openAuthView('register')">
+                    <i class="ri-user-add-line"></i> Registro
+                </button>
+            </div>
+        </header>
+
+        <main class="landing-main">
+            <section class="landing-hero">
+                <div class="landing-hero-content">
+                    <span class="landing-pill"><i class="ri-star-fill"></i> #1 En Alquiler Deportivo</span>
+                    <h1>Tu deporte, tu ritmo, <span>tu equipo ideal</span></h1>
+                    <p>
+                        Alquila o compra articulos deportivos profesionales en minutos.
+                        Manten control total de pedidos, tickets y soporte en una sola plataforma.
+                    </p>
+
+                    <div class="landing-stats">
+                        <div><strong>500+</strong><span>Productos</span></div>
+                        <div><strong>2K+</strong><span>Clientes</span></div>
+                        <div><strong>24/7</strong><span>Soporte</span></div>
+                    </div>
+
+                    <div class="landing-hero-actions">
+                        <button type="button" class="btn btn-primary transition duration-300 hover:scale-105" onclick="openAuthView('login')">
+                            <i class="ri-login-circle-line"></i> Iniciar Sesion
+                        </button>
+                        <button type="button" class="btn btn-outline transition duration-300 hover:scale-105" onclick="openAuthView('register')">
+                            <i class="ri-user-smile-line"></i> Crear Cuenta
+                        </button>
+                    </div>
+                </div>
+
+                <div class="landing-hero-media">
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1800&q=85" alt="Equipamiento deportivo profesional" fetchpriority="high" decoding="async">
+                </div>
+            </section>
+
+            <section class="landing-featured" id="featured-section">
+                <div class="landing-section-head">
+                    <span class="landing-pill">Catalogo</span>
+                    <h2>Productos Destacados</h2>
+                    <div class="landing-tabs" role="tablist" aria-label="Filtros de productos">
+                        <button type="button" class="landing-tab active" onclick="filterLandingProducts('all', this)">Todos</button>
+                        <button type="button" class="landing-tab" onclick="filterLandingProducts('rental', this)">Alquiler</button>
+                        <button type="button" class="landing-tab" onclick="filterLandingProducts('sale', this)">Venta</button>
+                    </div>
+                </div>
+
+                <div class="landing-cards" id="landing-cards">
+                    <article class="landing-card transition duration-300 hover:scale-105" data-type="both">
+                        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=85" alt="Balon profesional" loading="lazy" decoding="async">
+                        <div class="landing-card-body">
+                            <span class="tag">Futbol</span>
+                            <h3>Balon Profesional Match</h3>
+                            <p>Ideal para entrenamiento avanzado y partidos oficiales.</p>
+                            <strong>COP $60.000 / día • COP $480.000 compra</strong>
+                        </div>
+                    </article>
+                    <article class="landing-card transition duration-300 hover:scale-105" data-type="rental">
+                        <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=1200&q=85" alt="Raqueta premium" loading="lazy" decoding="async">
+                        <div class="landing-card-body">
+                            <span class="tag">Tenis</span>
+                            <h3>Raqueta Carbon Pro</h3>
+                            <p>Control y potencia para jugadores exigentes.</p>
+                            <strong>COP $100.000 / día</strong>
+                        </div>
+                    </article>
+                    <article class="landing-card transition duration-300 hover:scale-105" data-type="sale">
+                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=85" alt="Set de gimnasio" loading="lazy" decoding="async">
+                        <div class="landing-card-body">
+                            <span class="tag">Gimnasio</span>
+                            <h3>Set de Entrenamiento Pro</h3>
+                            <p>Mancuernas y accesorios para fuerza en casa.</p>
+                            <strong>COP $320.000 compra</strong>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="landing-cta" id="cta-section">
+                <h2>¿Listo para <span>comenzar</span>?</h2>
+                <p>Unete a miles de deportistas que ya confian en SportRent para su equipamiento.</p>
+                <div class="landing-hero-actions">
+                    <button type="button" class="btn btn-primary transition duration-300 hover:scale-105" onclick="openAuthView('register')">
+                        <i class="ri-rocket-line"></i> Empezar Ahora
+                    </button>
+                    <button type="button" class="btn btn-outline transition duration-300 hover:scale-105" onclick="openAuthView('login')">
+                        <i class="ri-message-3-line"></i> Contactar
+                    </button>
+                </div>
+            </section>
+
+            <footer class="landing-footer">
+                <div class="landing-footer-grid">
+                    <div class="landing-footer-brand">
+                        <h3><i class="ri-trophy-line"></i> SPORT <span>RENT</span></h3>
+                        <p>
+                            La plataforma lider en alquiler y venta de equipamiento deportivo profesional.
+                            Calidad garantizada, precios competitivos y servicio 24/7 para todos los deportistas.
+                        </p>
+                        <div class="landing-footer-social">
+                            <a href="#" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+                            <a href="#" aria-label="X"><i class="ri-twitter-x-line"></i></a>
+                            <a href="#" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="landing-footer-links">
+                        <h4><i class="ri-compass-3-line"></i> Navegacion</h4>
+                        <ul>
+                            <li><a href="#">Inicio</a></li>
+                            <li><a href="#featured-section">Alquileres</a></li>
+                            <li><a href="#featured-section">Ventas</a></li>
+                            <li><a href="#">Mi Cuenta</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="landing-footer-links">
+                        <h4><i class="ri-customer-service-2-line"></i> Soporte</h4>
+                        <ul>
+                            <li><a href="#">Centro de Ayuda</a></li>
+                            <li><a href="#">Terminos y Condiciones</a></li>
+                            <li><a href="#">Politica de Privacidad</a></li>
+                            <li><a href="#">Preguntas Frecuentes</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="landing-footer-contact">
+                        <h4><i class="ri-mail-line"></i> Contacto</h4>
+                        <p><i class="ri-map-pin-line"></i> Av. Deportiva 1234<br>Buenos Aires, Argentina</p>
+                        <p><i class="ri-phone-line"></i> +54 11 1234 5678</p>
+                        <p><i class="ri-mail-send-line"></i> contacto@sportrent.com</p>
+                        <p><i class="ri-time-line"></i> Lun - Vie: 9:00 - 18:00</p>
+                    </div>
+                </div>
+
+                <div class="landing-footer-bottom">
+                    <p>© 2026 SportRent. Todos los derechos reservados.</p>
+                    <div class="landing-footer-bottom-links">
+                        <a href="#">Terminos</a>
+                        <a href="#">Privacidad</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                    <div class="landing-payment-tags">
+                        <span>Pagos seguros con:</span>
+                        <b>VISA</b>
+                        <b>MC</b>
+                        <b>AMEX</b>
+                        <b>PP</b>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/api-service.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+</html>
